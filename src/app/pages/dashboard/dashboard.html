@@ -1,0 +1,40 @@
+<h2>Dashboard</h2>
+
+<div class="cards">
+
+  <div class="card">
+    <h3>Total de Tarefas</h3>
+    <p>{{ service.listar().length }}</p>
+  </div>
+
+  <div class="card">
+    <h3>Pendentes</h3>
+    <p>{{ service.listar().filter(t => !t.concluida).length }}</p>
+  </div>
+
+  <div class="card">
+    <h3>Concluídas</h3>
+    <p>{{ service.listar().filter(t => t.concluida).length }}</p>
+  </div>
+
+  <div class="card">
+    <h3>Alta Prioridade</h3>
+    <p>{{ service.listar().filter(t => t.prioridade === 'Alta').length }}</p>
+  </div>
+
+  <div class="card">
+    <h3>Média Prioridade</h3>
+    <p>{{ service.listar().filter(t => t.prioridade === 'Média').length }}</p>
+  </div>
+
+  <div class="card">
+    <h3>Baixa Prioridade</h3>
+    <p>{{ service.listar().filter(t => t.prioridade === 'Baixa').length }}</p>
+  </div>
+
+</div>
+
+<br>
+
+<button routerLink="/tarefas">Ver Tarefas</button>
+<button routerLink="/tarefa/nova">Nova Tarefa</button>

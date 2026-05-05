@@ -1,0 +1,31 @@
+<h2>Formulário de Tarefa</h2>
+
+<form (ngSubmit)="salvar()">
+
+  <label>Título</label>
+  <input type="text" [(ngModel)]="tarefa.titulo" name="titulo" required minlength="3">
+
+  <label>Descrição</label>
+  <textarea [(ngModel)]="tarefa.descricao" name="descricao"></textarea>
+
+  <label>Categoria</label>
+  <select [(ngModel)]="tarefa.categoria" name="categoria">
+    <option>Trabalho</option>
+    <option>Pessoal</option>
+    <option>Estudos</option>
+    <option>Outros</option>
+  </select>
+
+  <label>Prioridade</label>
+  <select [(ngModel)]="tarefa.prioridade" name="prioridade">
+    <option>Alta</option>
+    <option>Média</option>
+    <option>Baixa</option>
+  </select>
+
+  <br><br>
+
+  <button type="submit">Salvar</button>
+  <button type="button" routerLink="/tarefas">Cancelar</button>
+
+</form>

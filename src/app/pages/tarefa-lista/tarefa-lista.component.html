@@ -1,0 +1,28 @@
+<h2>Lista de Tarefas</h2>
+
+<div *ngFor="let tarefa of service.listar()" class="card">
+
+  <h3 [ngClass]="{ 'concluida': tarefa.concluida }">
+    {{ tarefa.titulo }}
+  </h3>
+
+  <p>{{ tarefa.descricao }}</p>
+
+  <p><strong>Categoria:</strong> {{ tarefa.categoria }}</p>
+  <p><strong>Prioridade:</strong> {{ tarefa.prioridade }}</p>
+  
+
+  <button (click)="service.alternarConcluida(tarefa.id)">
+    {{ tarefa.concluida ? 'Desmarcar' : 'Concluir' }}
+  </button>
+
+
+  <button [routerLink]="['/tarefa/editar', tarefa.id]">
+    Editar
+  </button>
+
+  <button (click)="service.deletar(tarefa.id)">
+    Excluir
+  </button>
+ 
+</div>
